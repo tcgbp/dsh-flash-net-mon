@@ -11,6 +11,45 @@ grades each outbound request normal / suspect / dangerous and offers filtering
 and whitelists. Auditing is off by default; once you turn it on it persists across
 restarts (see the 0.3.0 note on the single-authority setting).
 
+## 0.4.0
+
+**One-tap trust from the alert popup, and the client contracts finish renaming
+`dock-flash` → `dsh-flash`.** Minor bump because the browser half gains new
+user-facing actions and a couple of shared contract names change.
+
+**New: the network-audit alert popup now offers one-tap trust actions.** Every
+raised alert whose host is whitelistable gets a *Trust host* button, and a
+*Trust plugin* button whenever the caller plugin id is attributable (present and
+not `unknown`). dsh-flash renders whatever `actions` a provider attaches to a
+raised alert; the wiring lives in this plugin's browser half because the audit
+provider is not part of the React tree. Pressing either POSTs the full
+host/plugin whitelist to `/network-whitelist` / `/network-plugin-whitelist`
+(matching the host-route contracts) and keeps the local prefs copy in step, so a
+freshly trusted host/plugin stops alerting on the next poll without a panel
+re-render. Case-insensitive dedupe returns early without a write; a failed POST
+rejects fail-closed (the alert stays open). The one host that never gets a trust
+button is an isolated `redirected-host` alert — the single strongest exfiltration
+signal, which a host whitelist cannot silence anyway. i18n keys added for both
+locales (labels + done/already/error messages).
+
+**Fix: the trust-plugin action is hidden when the plugin id is unidentifiable.**
+The button is offered only when the caller plugin id is attributable; the value
+is normalised (trim + lowercase) so missing, blank, `unknown`, `UNKNOWN`,
+` unknown `, etc. all suppress it, matching the host-side `_trustPlugin` guard,
+which now rejects `unknown` case-insensitively.
+
+**Refactor: the client contracts drop the last `dock-flash` spellings.** The
+provider is still registered against the core via its own namespace, but the
+service get (`dockFlashAlerts` → `dshFlashAlerts`), the ready event
+(`dock-flash:ready` → `dsh-flash:ready`) and the companion `localStorage` key
+(`dock-flash:system-alerts` → `dsh-flash:system-alerts`) now use the `dsh-flash`
+names the core has used since the split. The host-half tracer mark is likewise
+renamed `__dockFlashTraced` → `dshFlashTraced`.
+
+**Packaging / docs.** `package.json` description updated to name the
+`dshFlashAlerts` contract; `docs/tcgbp__dsh-flash-net-mon.yml` and both READMEs
+reflect the renamed client contracts.
+
 ## 0.3.4
 
 **DSH plugin-spec conformance (metadata / refactor / docs — no observable change).**
