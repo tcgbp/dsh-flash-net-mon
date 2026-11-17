@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "网络监控",
+    "description": "`dsh-flash` 快捷控制面板的网络监控与出站审计提供方 —— 通过 ctx.get('dshFlashAlerts') 注册网络告警提供方与可选的网络审计（fetch 追踪器）。",
+    "detail": "README.zh-CN.md"
+  }
+}
