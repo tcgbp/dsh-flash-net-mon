@@ -11,6 +11,13 @@ grades each outbound request normal / suspect / dangerous and offers filtering
 and whitelists. Auditing is off by default; once you turn it on it persists across
 restarts (see the 0.3.0 note on the single-authority setting).
 
+## 0.4.1
+
+**兼容声明放宽，无功能改动。** `engines.dsh` 由 `>=0.2.1-rc.1 <0.3.0` 改为 `>=0.2.1-rc.1 <1.0.0-0`，DSH 0.4.0 起不再因上限拒载；0.2.x 下限不变，1.0 作为下一道兼容闸门。已用 DSH 自身的 `evaluatePluginCompatibility()` 在 0.4.0-rc.1 上实测通过。
+
+本版同时首次发布此前已写好但未打 tag、未发布的 `0.4.0` 内容（告警弹窗一键信任、客户端契约 `dock-flash` → `dsh-flash` 更名）及其后的语言元数据补齐（`ed0e3b1`）。
+
+
 ## 0.4.0
 
 **One-tap trust from the alert popup, and the client contracts finish renaming
